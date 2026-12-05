@@ -1,18 +1,17 @@
-# R CMD check and BiocCheck in the Bioconductor container, from
-# https://github.com/Bioconductor/workflows (ci.yml template), with Codecov
-# turned on. Use its workflow generator to add pkgdown or other options:
-# https://bioconductor.github.io/workflows/
 name: Bioconductor CI
 
 on:
   push:
-    branches: [ devel, main, master, RELEASE_* ]
+    branches: [ devel, RELEASE_* ]
   pull_request:
-    branches: [ devel, main, master, RELEASE_* ]
+    branches: [ devel, RELEASE_* ]
+  # Lets maintainers start a run from the Actions tab. A re-run of a past run
+  # reuses the bioccheck.yml commit it first ran with, so a fresh run is needed
+  # to pick up changes to the reusable workflow.
+  workflow_dispatch:
 
 jobs:
   bioccheck:
-    # Required only if you set enable_pkgdown: true
     permissions:
       contents: read
       pages: write
@@ -20,8 +19,7 @@ jobs:
     uses: bioconductor/workflows/.github/workflows/bioccheck.yml@main
     with:
       rcmdcheck_error_on: 'warning'
+      bioccheck_error_on: 'error'
       enable_pkgdown: true
-    # Test coverage via Codecov, using the waldronlab organization secret.
-    # Delete these two lines to turn coverage off.
     secrets:
       CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
