@@ -130,12 +130,19 @@ of TCGA tumors from the \code{BRCA}, \code{OV}, \code{COAD}, and \code{READ} coh
 \code{CPTACdata::appendCPTAC()} and added for the patients already in the
 \code{colData}. Experiments are named by cohort and CPTAC study, e.g.,
 \code{BRCA_CPTAC_Proteome} or \code{OV_CPTAC_PNNL_Phosphoproteome}; see
-\code{CPTACdata::cptacProjects} for the list of studies. Columns are TCGA sample
-barcodes, and the values are PDC Common Data Analysis Pipeline log2 ratios.
+\code{CPTACdata::cptacProjects} for the list of studies. The values are PDC Common
+Data Analysis Pipeline log2 ratios. Columns are TCGA sample barcodes
+(proteome) or aliquot barcodes (phosphoproteome), with a \code{.1}, \code{.2} suffix
+for technical replicates, which are all kept.
+
 Studies without a quantification matrix in the PDC (currently the colon and
 rectum proteome and the ovarian glycoproteome) are skipped with a warning.
 With \code{dry.run = TRUE}, the CPTAC experiments that would be added are listed
 in a message and nothing is downloaded from the PDC.
+
+Downloads from the PDC require accepting its Data Use Agreement. Interactive
+sessions are prompted once; in scripts, read the terms and set
+\code{options(CPTACdata.acceptDUA = TRUE)} beforehand.
 }
 
 \section{version}{

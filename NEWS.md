@@ -1,4 +1,4 @@
-## Changes in version 1.36.0
+## Changes in version 1.38.0
 
 ### New features
 
@@ -6,7 +6,8 @@
   proteomics (`"Proteome"`, `"Phosphoproteome"`, `"Glycoproteome"`) from the
   Proteomic Data Commons for TCGA cohorts profiled by CPTAC (BRCA, OV, COAD,
   READ) via `CPTACdata::appendCPTAC()`. Experiments are prefixed by cohort,
-  e.g., `BRCA_CPTAC_Proteome`.
+  e.g., `BRCA_CPTAC_Proteome`. Downloads require accepting the PDC Data Use
+  Agreement; see `?CPTACdata::CPTACdata`.
 
 ## Changes in version 1.32.0
 
