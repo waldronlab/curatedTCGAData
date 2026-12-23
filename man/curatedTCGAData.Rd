@@ -130,8 +130,8 @@ of TCGA tumors from the \code{BRCA}, \code{OV}, \code{COAD}, and \code{READ} coh
 \code{CPTACdata::appendCPTAC()} and added for the patients already in the
 \code{colData}. Experiments are named by cohort and CPTAC study, e.g.,
 \code{BRCA_CPTAC_Proteome} or \code{OV_CPTAC_PNNL_Phosphoproteome}; see
-\code{CPTACdata::cptacProjects} for the list of studies. The values are PDC Common
-Data Analysis Pipeline log2 ratios. Columns are TCGA sample barcodes
+\code{?CPTACdata::cptacProjects} for the list of studies. The values are PDC
+Common Data Analysis Pipeline log2 ratios. Columns are TCGA sample barcodes
 (proteome) or aliquot barcodes (phosphoproteome), with a \code{.1}, \code{.2} suffix
 for technical replicates, which are all kept.
 

@@ -17,12 +17,20 @@
 
 .CPTAC_FRACTIONS <- c("Proteome", "Phosphoproteome", "Glycoproteome")
 
-## Rows of CPTACdata::cptacProjects for the requested cohorts and fractions;
-## warns about cohorts in 'warnCodes' (those the user named explicitly)
-## without CPTAC data of any requested fraction; other cohorts are dropped silently
+## CPTACdata does not lazy-load its data sets, so `::` cannot reach them
+.cptacProjects <- function() {
+    env <- new.env(parent = emptyenv())
+    utils::data("cptacProjects", package = "CPTACdata", envir = env)
+    env[["cptacProjects"]]
+}
+
+## Rows of the CPTACdata 'cptacProjects' data set for the requested cohorts and
+## fractions; warns about cohorts in 'warnCodes' (those the user named
+## explicitly) without CPTAC data of any requested fraction; other cohorts are
+## dropped silently
 .cptacStudies <- function(
     diseaseCodes, fractions, warnCodes = diseaseCodes,
-    projects = CPTACdata::cptacProjects
+    projects = .cptacProjects()
 ) {
     studies <- projects
     codes <- sub("^TCGA-", "", studies[["tcga_project"]])
