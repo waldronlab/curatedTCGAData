@@ -292,8 +292,8 @@
 #' `CPTACdata::appendCPTAC()` and added for the patients already in the
 #' `colData`. Experiments are named by cohort and CPTAC study, e.g.,
 #' `BRCA_CPTAC_Proteome` or `OV_CPTAC_PNNL_Phosphoproteome`; see
-#' `CPTACdata::cptacProjects` for the list of studies. The values are PDC Common
-#' Data Analysis Pipeline log2 ratios. Columns are TCGA sample barcodes
+#' `?CPTACdata::cptacProjects` for the list of studies. The values are PDC
+#' Common Data Analysis Pipeline log2 ratios. Columns are TCGA sample barcodes
 #' (proteome) or aliquot barcodes (phosphoproteome), with a `.1`, `.2` suffix
 #' for technical replicates, which are all kept.
 #'
