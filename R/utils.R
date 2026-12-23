@@ -80,7 +80,11 @@
                 fraction = combos[["analytical_fraction"]][[i]]
             ),
             message = function(m) {
-                if (!verbose)
+                ## always show the PDC terms that the user is asked to accept
+                isTerms <- grepl(
+                    "Data Use Agreement", conditionMessage(m), fixed = TRUE
+                )
+                if (!verbose && !isTerms)
                     invokeRestart("muffleMessage")
             }
         )

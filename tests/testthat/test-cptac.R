@@ -170,3 +170,23 @@ test_that("missing CPTACdata stops before any download", {
     )
     expect_identical(checked, "CPTACdata")
 })
+
+test_that("verbose = FALSE still shows the PDC Data Use Agreement", {
+    studies <- data.frame(
+        tcga_project = "TCGA-BRCA", experiment = "CPTAC_Proteome",
+        analytical_fraction = "Proteome", data_type = "log2_ratio"
+    )
+    local_mocked_bindings(
+        appendCPTAC = function(mae, project, fraction, dry_run = FALSE) {
+            message("provided under the PDC Data Use Agreement")
+            message("Adding...")
+            mae
+        },
+        .package = "CPTACdata"
+    )
+    msgs <- capture_messages(
+        .appendCPTAC(MultiAssayExperiment(), studies, verbose = FALSE)
+    )
+    expect_length(msgs, 1L)
+    expect_match(msgs, "Data Use Agreement")
+})
