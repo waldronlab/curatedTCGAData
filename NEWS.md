@@ -9,6 +9,10 @@
   e.g., `BRCA_CPTAC_Proteome`. Downloads require accepting the PDC Data Use
   Agreement; see `?CPTACdata::CPTACdata`.
 
+### Bug fixes and minor improvements
+
+* Added format sections to the cancer data documentation pages
+
 ## Changes in version 1.32.0
 
 ### Bug fixes and minor improvements
