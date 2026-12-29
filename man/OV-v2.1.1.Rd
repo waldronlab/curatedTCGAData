@@ -7,6 +7,14 @@ A document describing the TCGA cancer code
 Note. Only the \code{colData} has changed.
 }
 
+\format{
+A \link[MultiAssayExperiment:MultiAssayExperiment-class]{MultiAssayExperiment}
+object, as assembled by \code{\link{curatedTCGAData}} with
+\code{diseaseCode = "OV"} and \code{version = "2.1.1"}.
+Only the \code{colData} is new in this version; the experiments are
+those listed in \link{OV-v2.1.0}.
+}
+
 \details{
 \preformatted{
 > experiments( OV )

@@ -6,6 +6,13 @@
 A document describing the TCGA cancer code
 }
 
+\format{
+A \link[MultiAssayExperiment:MultiAssayExperiment-class]{MultiAssayExperiment}
+object, as assembled by \code{\link{curatedTCGAData}} with
+\code{diseaseCode = "KICH"} and \code{version = "2.0.1"}.
+The experiments and the main \code{colData} variables are listed below.
+}
+
 \details{
 \preformatted{
 > experiments( KICH )

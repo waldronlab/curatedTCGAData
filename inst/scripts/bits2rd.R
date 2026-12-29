@@ -118,6 +118,11 @@ bits2rd <-
         cat("\n")
     }
     cat("\n")
+    if (nchar(dataver))
+        cat(.formatSection(cancer, version), sep = "\n")
+    else
+        cat(.formatSection(cancer), sep = "\n")
+    cat("\n")
     cat("\\details{")
     cat("\n")
     cat("\\preformatted{\n")

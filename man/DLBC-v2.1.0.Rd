@@ -6,6 +6,13 @@
 A document describing the TCGA cancer code
 }
 
+\format{
+A \link[MultiAssayExperiment:MultiAssayExperiment-class]{MultiAssayExperiment}
+object, as assembled by \code{\link{curatedTCGAData}} with
+\code{diseaseCode = "DLBC"} and \code{version = "2.1.0"}.
+The experiments and the main \code{colData} variables are listed below.
+}
+
 \details{
 \preformatted{
 > experiments( DLBC )
