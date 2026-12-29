@@ -9,7 +9,7 @@ type: software
 license: Artistic-2.0
 title: 'curatedTCGAData: Curated Data from The Cancer Genome Atlas (TCGA) as MultiAssayExperiment
   Objects'
-version: 1.37.1
+version: 1.37.2
 doi: 10.1200/CCI.19.00119
 abstract: This package provides publicly available data from The Cancer Genome Atlas
   (TCGA) as MultiAssayExperiment objects. MultiAssayExperiment integrates multiple
