@@ -76,7 +76,12 @@ Useful links:
 
 }
 \author{
-\strong{Maintainer}: Marcel Ramos \email{marcel.ramos@roswellpark.org} (\href{https://orcid.org/0000-0002-3242-0582}{ORCID})
+\strong{Maintainer}: Marcel Ramos \email{marcel.ramos@sph.cuny.edu} (\href{https://orcid.org/0000-0002-3242-0582}{ORCID})
+
+Authors:
+\itemize{
+  \item Marcel Ramos \email{marcel.ramos@sph.cuny.edu} (\href{https://orcid.org/0000-0002-3242-0582}{ORCID})
+}
 
 Other contributors:
 \itemize{
@@ -85,6 +90,7 @@ Other contributors:
   \item Ludwig Geistlinger \email{ludwig.geistlinger@sph.cuny.edu} [contributor]
   \item Valerie Obenchain \email{valerie.obenchain@roswellpark.org} [contributor]
   \item Martin Morgan \email{martin.morgan@roswellpark.org} [contributor]
+  \item NCI (GrantNo.: U24CA289073) [funder]
 }
 
 }
