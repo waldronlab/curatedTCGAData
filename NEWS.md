@@ -8,9 +8,15 @@
   READ) via `CPTACdata::appendCPTAC()`. Experiments are prefixed by cohort,
   e.g., `BRCA_CPTAC_Proteome`. Downloads require accepting the PDC Data Use
   Agreement; see `?CPTACdata::CPTACdata`.
+* Data version `2.2.0` is available: a rebuild of all the data with clinical
+  data from the 2016-01-28 GDAC Firehose run. The names of some `colData`
+  columns differ from those in version `2.1.1`, e.g., `patient.race` is now
+  `patient.race_list.race`. See the `version` section in `?curatedTCGAData`.
 
 ### Bug fixes and minor improvements
 
+* Methylation data for several cancers are named correctly when the files are
+  in different locations
 * Added format sections to the cancer data documentation pages
 
 ## Changes in version 1.32.0

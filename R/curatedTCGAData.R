@@ -24,10 +24,11 @@
 }
 
 .loadMethyl <- function(ehub, methylpaths, verbose) {
+    ## sort first so that the paths and the names are in the same order
+    methylpaths <- sort(methylpaths)
     fact <- gsub("_assays\\.[Hh]5|_se\\.[Rr][Dd][Ss]", "", methylpaths)
-    methList <- split(sort(methylpaths), fact)
-    fnames <- basename(unique(fact))
-    names(methList) <- fnames
+    methList <- split(methylpaths, fact)
+    names(methList) <- basename(names(methList))
     lapply(methList, function(methfile, fn) {
         if (verbose)
             message("Loading: ", paste(fn, collapse = ",\n "))
@@ -183,7 +184,7 @@
     peripherals
 }
 
-.VALID_VERSIONS <- c("1.1.38", "2.0.1", "2.1.0", "2.1.1")
+.VALID_VERSIONS <- c("1.1.38", "2.0.1", "2.1.0", "2.1.1", "2.2.0")
 .VALID_VERSIONS_DISPLAY <- paste(.VALID_VERSIONS, collapse = ", ")
 
 #' Create a MultiAssayExperiment from specific assays and cohorts
@@ -209,10 +210,10 @@
 #' @param assays character() A vector of TCGA assays, glob matches allowed;
 #'     see below for more details
 #'
-#' @param version character(1) One of `1.1.38`, `2.0.1`, `2.1.0`, or `2.1.1`
-#'   indicating the data version to obtain from `ExperimentHub`. Version `2.1.1`
-#'   includes various improvements as well as the addition of the `RNASeq2Gene`
-#'   assay and subtype updates. See `version` section details.
+#' @param version character(1) One of `1.1.38`, `2.0.1`, `2.1.0`, `2.1.1`,
+#'   or `2.2.0` indicating the data version to obtain from `ExperimentHub`.
+#'   Version `2.2.0` is a rebuild of all the data with the latest clinical
+#'   data. See `version` section details.
 #'
 #' @param dry.run logical(1) Whether to return the dataset names
 #'     before actual download (default TRUE)
@@ -307,6 +308,15 @@
 #' `options(CPTACdata.acceptDUA = TRUE)` beforehand.
 #'
 #' @section version:
+#'
+#' Version `2.2.0` is a rebuild of all the data. The clinical data in the
+#' `colData` are from the 2016-01-28 run of the GDAC Firehose, and the names of
+#' some columns differ from those in earlier versions, e.g., `patient.race` is
+#' now `patient.race_list.race`. The rows of the `RNASeq2Gene` and
+#' `RNASeq2GeneNorm` assays include both `SLC35E2` genes separately, with their
+#' Entrez identifiers in the row names. The `GISTIC_AllByGene` and
+#' `GISTIC_ThresholdedByGene` assays are numeric and have gene symbols as row
+#' names.
 #'
 #' Version `2.1.1` provides a couple of corrections to the `colData` for ovarian
 #' cancer (`OV`) and skin cancer (`SKCM`). In these new data, the cancer

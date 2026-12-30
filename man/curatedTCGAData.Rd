@@ -21,10 +21,10 @@ curatedTCGAData(
 \item{assays}{character() A vector of TCGA assays, glob matches allowed;
 see below for more details}
 
-\item{version}{character(1) One of \verb{1.1.38}, \verb{2.0.1}, \verb{2.1.0}, or \verb{2.1.1}
-indicating the data version to obtain from \code{ExperimentHub}. Version \verb{2.1.1}
-includes various improvements as well as the addition of the \code{RNASeq2Gene}
-assay and subtype updates. See \code{version} section details.}
+\item{version}{character(1) One of \verb{1.1.38}, \verb{2.0.1}, \verb{2.1.0}, \verb{2.1.1},
+or \verb{2.2.0} indicating the data version to obtain from \code{ExperimentHub}.
+Version \verb{2.2.0} is a rebuild of all the data with the latest clinical
+data. See \code{version} section details.}
 
 \item{dry.run}{logical(1) Whether to return the dataset names
 before actual download (default TRUE)}
@@ -147,6 +147,15 @@ sessions are prompted once; in scripts, read the terms and set
 
 \section{version}{
 
+
+Version \verb{2.2.0} is a rebuild of all the data. The clinical data in the
+\code{colData} are from the 2016-01-28 run of the GDAC Firehose, and the names of
+some columns differ from those in earlier versions, e.g., \code{patient.race} is
+now \code{patient.race_list.race}. The rows of the \code{RNASeq2Gene} and
+\code{RNASeq2GeneNorm} assays include both \code{SLC35E2} genes separately, with their
+Entrez identifiers in the row names. The \code{GISTIC_AllByGene} and
+\code{GISTIC_ThresholdedByGene} assays are numeric and have gene symbols as row
+names.
 
 Version \verb{2.1.1} provides a couple of corrections to the \code{colData} for ovarian
 cancer (\code{OV}) and skin cancer (\code{SKCM}). In these new data, the cancer
