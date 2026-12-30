@@ -43,11 +43,13 @@ if (FALSE) {
     readr::write_csv(meta, file = "inst/extdata/metadata.csv")
 }
 
-## create metadata.csv in inst/extdata folder
+version <- "2.2.0"
+
+## create metadata.csv in inst/extdata folder; the data must be uploaded first
 message("Generating main 'metadata.csv' file...")
 make_metadata(
     directory = "~/gh/MultiAssayExperiment.TCGA/", dataDir = "data/bits",
-    version = "2.1.1",
+    version = version,
     fill = TRUE
 )
 
@@ -66,15 +68,15 @@ params <- MulticoreParam(
 )
 
 res <- bptry({
-    BiocParallel::bplapply(c("OV", "SKCM"), function(ccode) {
+    BiocParallel::bplapply(TCGAcodes, function(ccode) {
         make_documentation(
             dataDir = "~/gh/MultiAssayExperiment.TCGA/data/bits",
             cancer = ccode,
-            version = "2.1.1",
+            version = version,
             manDirectory = "man",
             fill = TRUE
         )
     }, BPPARAM = params)
 })
 
-lapply(c("OV", "SKCM"), .addSeeAlso, version = "2.0.1", clean = TRUE)
+lapply(TCGAcodes, .addSeeAlso, version = version, clean = TRUE)
